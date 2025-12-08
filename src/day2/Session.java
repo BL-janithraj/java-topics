@@ -1,3 +1,5 @@
+package day2;
+
 import java.util.Scanner;
 class Session {
 public static void main(String[] args) {
