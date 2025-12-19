@@ -41,7 +41,5 @@ public class ArraysPrograms {
             }
             System.out.println();
         }
-
-
     }
 }
