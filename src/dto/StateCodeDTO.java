@@ -8,6 +8,9 @@ public class StateCodeDTO {
     @CsvBindByName(column = "StateName")
     public String stateName;
 
+
+
+
     @CsvBindByName(column = "StateCode")
 
     public String stateCode;
