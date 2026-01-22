@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML5 Input Forms – Decoded</title>
+
+<style>
+/* =====================
+   BASIC STYLING
+===================== */
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    background: #fff;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+}
+
+label {
+    font-weight: bold;
+    margin-top: 10px;
+    display: block;
+}
+
+input, select, button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+}
+
+button {
+    background: #007bff;
+    color: white;
+    border: none;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0056b3;
+}
+
+.error {
+    color: red;
+    font-size: 14px;
+}
+
+.success {
+    color: green;
+    font-size: 14px;
+}
+
+/* =====================
+   RANGE STYLE
+===================== */
+.range-value {
+    text-align: center;
+    font-weight: bold;
+}
+
+/* =====================
+   MEDIA QUERIES
+===================== */
+@media screen and (max-width: 600px) {
+    body {
+        background: #e3f2fd;
+    }
+    .container {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>HTML5 Input Form – Mobile Friendly</h2>
+
+<form id="userForm" autocomplete="on">
+
+<!-- UC1: FIRST NAME -->
+<label>First Name</label>
+<input type="text" id="fname"
+       placeholder="Enter First Name"
+       autofocus required
+       pattern="[A-Z][a-z]{2,}">
+<span class="error" id="fnameError"></span>
+
+<!-- UC2: EMAIL -->
+<label>Email</label>
+<input type="email" id="email"
+       placeholder="abc.xyz@bl.co.in"
+       required>
+<span class="error" id="emailError"></span>
+
+<!-- URL -->
+<label>Website</label>
+<input type="url" placeholder="https://example.com">
+
+<!-- NUMBER FIELD -->
+<label>Age</label>
+<input type="number" min="18" max="60" step="1">
+
+<!-- RANGE FIELD -->
+<label>Experience (Years)</label>
+<input type="range" min="0" max="20" value="5" id="rangeInput">
+<div class="range-value" id="rangeValue">5</div>
+
+<!-- UC3: MOBILE -->
+<label>Mobile Number</label>
+<input type="tel" id="mobile"
+       placeholder="91 9919819801"
+       required>
+<span class="error" id="mobileError"></span>
+
+<!-- SEARCH -->
+<label>Search</label>
+<input type="search" placeholder="Search here">
+
+<!-- DATE -->
+<label>Date</label>
+<input type="date">
+
+<!-- TIME -->
+<label>Time</label>
+<input type="time">
+
+<!-- DATETIME -->
+<label>DateTime</label>
+<input type="datetime-local">
+
+<!-- MONTH -->
+<label>Month</label>
+<input type="month">
+
+<!-- WEEK -->
+<label>Week</label>
+<input type="week">
+
+<!-- COLOR -->
+<label>Favorite Color</label>
+<input type="color">
+
+<!-- COMBO BOX -->
+<label>Country</label>
+<select>
+    <option>India</option>
+    <option>USA</option>
+    <option>UK</option>
+</select>
+
+<!-- UC4 & UC5: PASSWORD -->
+<label>Password</label>
+<input type="password" id="password"
+       placeholder="Min 8 chars, 1 Upper, 1 Number, 1 Special"
+       required>
+<span class="error" id="passwordError"></span>
+
+<button type="submit">Submit</button>
+<p id="result"></p>
+
+</form>
+</div>
+
+<script>
+/* =====================
+   JS EVENTS & VALIDATION
+===================== */
+
+const form = document.getElementById("userForm");
+
+// RANGE EVENT
+document.getElementById("rangeInput").addEventListener("input", function() {
+    document.getElementById("rangeValue").innerText = this.value;
+});
+
+// FORM SUBMIT
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let valid = true;
+
+    // UC1 FIRST NAME
+    const fname = document.getElementById("fname").value;
+    const fnamePattern = /^[A-Z][a-z]{2,}$/;
+    if (!fnamePattern.test(fname)) {
+        document.getElementById("fnameError").innerText =
+            "First name must start with Capital & min 3 letters";
+        valid = false;
+    } else {
+        document.getElementById("fnameError").innerText = "";
+    }
+
+    // UC2 EMAIL
+    const email = document.getElementById("email").value;
+    const emailPattern =
+        /^[a-z]+(\.[a-z]+)?@[a-z]+\.[a-z]+(\.[a-z]+)?$/;
+    if (!emailPattern.test(email)) {
+        document.getElementById("emailError").innerText =
+            "Invalid Email Format";
+        valid = false;
+    } else {
+        document.getElementById("emailError").innerText = "";
+    }
+
+    // UC3 MOBILE
+    const mobile = document.getElementById("mobile").value;
+    const mobilePattern = /^91\s[0-9]{10}$/;
+    if (!mobilePattern.test(mobile)) {
+        document.getElementById("mobileError").innerText =
+            "Format: 91 9919819801";
+        valid = false;
+    } else {
+        document.getElementById("mobileError").innerText = "";
+    }
+
+    // UC4 & UC5 PASSWORD
+    const password = document.getElementById("password").value;
+    const passPattern =
+        /^(?=.*[A-Z])(?=.*[0-9])(?=(?:.*[^A-Za-z0-9]){1}$).{8,}$/;
+
+    if (!passPattern.test(password)) {
+        document.getElementById("passwordError").innerText =
+            "Password rules not satisfied";
+        valid = false;
+    } else {
+        document.getElementById("passwordError").innerText = "";
+    }
+
+    if (valid) {
+        document.getElementById("result").innerHTML =
+            "<span class='success'>Form Submitted Successfully ✔</span>";
+    }
+});
+</script>
+
+</body>
+</html>
