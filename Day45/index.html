@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Payroll Home</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= HEADER (Same as Add Employee) ================= -->
+<header class="header">
+    <div class="logo">
+        <span class="emp">EMPLOYEE</span><br>
+        <span class="payroll">PAYROLL</span>
+    </div>
+</header>
+
+<!-- ================= UC 2 – HEADER SECTION ================= -->
+<div class="content">
+
+    <div class="title-bar">
+        <h2>Employee Details
+            <span class="count" id="empCount">0</span>
+        </h2>
+
+        <a href="add-employee.html" class="add-btn">+ Add Employee</a>
+    </div>
+
+    <!-- ================= UC 3/4/5/6 – TABLE ================= -->
+    <table id="displayTable">
+        <!-- Table populated from JS -->
+    </table>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
