@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Payroll App</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<h2>Employee Payroll Form</h2>
+
+<form id="empForm" onsubmit="saveEmployee(event)">
+
+    <!-- Name -->
+    <label>Name</label>
+    <input type="text" id="name" required>
+    <span class="error" id="nameError"></span>
+
+    <!-- Profile Pic -->
+    <label>Profile Pic</label>
+    <div class="row">
+        <input type="radio" name="profile" value="pic1.png" checked> Pic 1
+        <input type="radio" name="profile" value="pic2.png"> Pic 2
+    </div>
+
+    <!-- Gender -->
+    <label>Gender</label>
+    <div class="row">
+        <input type="radio" name="gender" value="Male" checked> Male
+        <input type="radio" name="gender" value="Female"> Female
+    </div>
+
+    <!-- Department -->
+    <label>Department</label>
+    <div class="row">
+        <input type="checkbox" value="HR"> HR
+        <input type="checkbox" value="Sales"> Sales
+        <input type="checkbox" value="IT"> IT
+    </div>
+
+    <!-- Salary -->
+    <label>Salary</label>
+    <input type="range" id="salary" min="10000" max="100000" step="1000">
+    <output id="salaryOutput">10000</output>
+
+    <!-- Start Date -->
+    <label>Start Date</label>
+    <input type="date" id="startDate">
+    <span class="error" id="dateError"></span>
+
+    <!-- Notes -->
+    <label>Notes</label>
+    <textarea id="notes"></textarea>
+
+    <!-- Buttons -->
+    <div class="row">
+        <button type="submit">Save</button>
+        <button type="reset" onclick="resetForm()">Reset</button>
+    </div>
+
+</form>
+
+<script src="script.js"></script>
+</body>
+</html>
