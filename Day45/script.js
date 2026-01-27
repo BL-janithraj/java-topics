@@ -64,6 +64,10 @@ function displayEmployeePayrollData() {
 function getDepartmentHtml(deptList) {
 
     let deptHtml = "";
+   
+    console.log(a);
+    let a = 0;
+
 
     for (let dept of deptList) {
         deptHtml += `<span class="dept">${dept}</span>`;
